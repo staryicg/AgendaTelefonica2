@@ -23,9 +23,11 @@ export default function ContactForm() {
 
   useEffect(() => {
     if (editing) {
-      apiGet<Contact>(`/contacts/${id}`)
+      apiGet<Contact>(`/api/Contacts/${id}`)
         .then((d) => setForm(d))
         .catch((e: any) => setErr(e?.message ?? String(e)));
+    } else {
+      setForm(empty);
     }
   }, [editing, id]);
 
@@ -40,11 +42,11 @@ export default function ContactForm() {
     try {
       setErr("");
       if (editing) {
-        await apiPut(`/contacts/${id}`, { ...form, id: Number(id) });
+        await apiPut(`/api/Contacts/${id}`, { ...form, id: Number(id) });
       } else {
-        const body = { ...form } as any;
+        const body: any = { ...form };
         delete body.id; // no enviar id en POST
-        await apiPost<Contact>("/contacts", body);
+        await apiPost<Contact>("/api/Contacts", body);
       }
       nav("/");
     } catch (e: any) {
@@ -88,7 +90,8 @@ export default function ContactForm() {
                 value={form.userId ?? ""}
                 onChange={(e) => {
                   const v = e.target.value.trim();
-                  setForm({ ...form, userId: v === "" ? null : Number(v) });
+                  const n = v === "" ? null : Number(v);
+                  setForm({ ...form, userId: Number.isNaN(n as number) ? null : n });
                 }}
               />
             </div>

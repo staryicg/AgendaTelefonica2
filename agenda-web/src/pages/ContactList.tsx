@@ -5,7 +5,7 @@ import type { Contact } from "../types";
 import { useAuth } from "../auth/AuthContext";
 
 export default function ContactList() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth(); // 👈 usamos logout
   const [items, setItems] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string>("");
@@ -25,7 +25,7 @@ export default function ContactList() {
     try {
       setLoading(true);
       setErr("");
-      const data = await apiGet<Contact[]>("/contacts");
+      const data = await apiGet<Contact[]>("/api/Contacts");
       setItems(Array.isArray(data) ? data : []);
     } catch (e: any) {
       setErr(e?.message ?? String(e));
@@ -38,12 +38,12 @@ export default function ContactList() {
 
   const onDelete = async (id: number) => {
     if (!confirm("¿Eliminar contacto?")) return;
-    await apiDelete(`/contacts/${id}`);
+    await apiDelete(`/api/Contacts/${id}`);
     await load();
   };
 
   const onToggleFav = async (c: Contact) => {
-    await apiPut(`/contacts/${c.id}`, { ...c, id: c.id, favorito: !c.favorito });
+    await apiPut(`/api/Contacts/${c.id}`, { ...c, id: c.id, favorito: !c.favorito });
     await load();
   };
 
@@ -61,7 +61,17 @@ export default function ContactList() {
 
   return (
     <main>
-      <div className="panel">
+      <div className="panel" style={{ position: "relative" }}>
+        {/* 🔝 Barra superior con botón (derecha) */}
+        <div className="actions" style={{ justifyContent: "flex-end", alignItems: "center", gap: 12 }}>
+          <span style={{ color: "var(--muted)" }}>
+            {user?.username ? `Conectado: ${user.username}` : ""}
+          </span>
+          <button className="btn" onClick={logout} aria-label="Cerrar sesión">
+            Cerrar sesión
+          </button>
+        </div>
+
         {/* Saludo */}
         <h1 className="m0">Bienvenido, {user?.username ?? "user"}</h1>
         <p className="mt12" style={{ color: "var(--muted)" }}>

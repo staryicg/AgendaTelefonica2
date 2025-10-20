@@ -2,7 +2,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
 export default function ProtectedRoute() {
-  const { token, initializing } = useAuth();
-  if (initializing) return null;              // espera a cargar localStorage
-  return token ? <Outlet /> : <Navigate to="/login" replace />;
+  const { user, initializing } = useAuth();
+  if (initializing) return null;
+  return user ? <Outlet /> : <Navigate to="/login" replace />;
 }

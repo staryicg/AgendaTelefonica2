@@ -46,14 +46,64 @@ body{
 .sidebar .brand{
   font-size:18px; font-weight:800; line-height:1;
 }
-.sidebar nav a{
-  display:block; padding:10px 12px; border-radius:12px; color:#fff; text-decoration:none;
+
+/* ===========================
+   Menú lateral + botón logout
+   =========================== */
+
+/* Base compartida para links y el botón .sidebar-item */
+.sidebar nav a,
+.sidebar-item{
+  display:block;
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  color:#fff;
+  text-decoration:none;
+  opacity:.95;
+  /* reset de botón para verse igual que los links */
+  background: transparent;
+  border: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Hover idéntico */
+.sidebar nav a:hover,
+.sidebar-item:hover{
+  background: rgba(255,255,255,.12);
+}
+
+/* Estado activo (solo NavLink) */
+.sidebar nav a.active{
+  background: var(--white);
+  color: var(--red-700);
+  font-weight:800;
+  box-shadow: 0 2px 0 0 var(--blue-300) inset;
+}
+
+/* Icono dentro del botón de logout */
+.sidebar-item{
+  display:inline-flex;           /* icono + texto alineados */
+  align-items:center;
+  gap:10px;
+}
+.sidebar-item__icon{
+  flex:0 0 auto;
+  width:18px;
+  height:18px;
+  color: currentColor;
+  display:inline-block;
+  vertical-align:middle;
   opacity:.95;
 }
-.sidebar nav a:hover{ background: rgba(255,255,255,.12); }
-.sidebar nav a.active{
-  background: var(--white); color: var(--red-700); font-weight:800;
-  box-shadow: 0 2px 0 0 var(--blue-300) inset;
+
+/* Accesibilidad: foco claro para teclado */
+.sidebar nav a:focus-visible,
+.sidebar-item:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.45);
 }
 
 /* Contenido */
